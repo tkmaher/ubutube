@@ -2,7 +2,7 @@ const API = "https://api.ubutube.org";
 
 export type AuthUser = { id: string; username: string; email: string; bookmarks: string[]; link: string };
 
-const call = async (path: string, init?: RequestInit) => {
+export const call = async (path: string, init?: RequestInit) => {
   const res = await fetch(`${API}${path}`, {
     credentials: "include",
     headers: { "Content-Type": "application/json" },
