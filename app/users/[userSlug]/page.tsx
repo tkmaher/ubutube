@@ -17,7 +17,7 @@ const getUserData = cache(async (userSlug: string): Promise<User | null> => {
 
     return {
         ...data.user,
-        bookmarks: data.user.bookmarks ? data.user.bookmarks.split(',') : [],
+        bookmarks: data.user.bookmarks ? data.user.bookmarks : [],
     };
 });
 
