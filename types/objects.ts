@@ -34,7 +34,7 @@ export interface User {
 export interface UserRaw {
 	username: string,
 	created_at: string,
-	bookmarks: string,
+	bookmarks: string[],
 	link: string,
 	comments: Comment[]
 }
