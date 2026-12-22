@@ -96,9 +96,9 @@ export default function FilmViewer({
 }) {
     const decodedSlug = decodeURIComponent(slug);
     const router = useRouter();
-    const { bookmarks, setBookmarks, user } = useAuth();
+    const { user, loading: authLoading, bookmarks, toggleBookmark } = useAuth();
 
-    const [isBookmarked, setIsBookmarked] = useState(false);
+    const isBookmarked = bookmarks?.some(b => b.startsWith(`${filmData.id}@`)) ?? false;
     const [isShared, setIsShared] = useState(false);
     const [filmData, setFilmData] = useState<Film>(
         initialData ?? {
@@ -125,11 +125,6 @@ export default function FilmViewer({
         mq.addEventListener("change", e => setIsMobile(e.matches));
         return () => mq.removeEventListener("change", () => {});
     }, []);
-
-    useEffect(() => {
-        if (!bookmarks || !filmData.id) return;
-        setIsBookmarked(bookmarks.includes(bookmarkSlug));
-    }, [bookmarks, bookmarkSlug]);
 
     useEffect(() => {
         fetch(`https://api.ubutube.org/api/films/${slug}/views`)
@@ -167,18 +162,11 @@ export default function FilmViewer({
         router.push(`/film/${queue[newIndex].id}`);
     };
 
-    const bookmarkCallback = useCallback(async () => {
-        if (!filmData.id) return;
-        if (!user || !bookmarks) {
-            router.push("/login");
-            return;
-        }
-        const newBookmarks = bookmarks.includes(bookmarkSlug)
-            ? bookmarks.filter(n => n !== bookmarkSlug)
-            : [...bookmarks, bookmarkSlug];
-        setBookmarks(newBookmarks);
-        await revalidateUserCache(user.username);
-    }, [bookmarks, bookmarkSlug, setBookmarks, router, user]);
+    const bookmarkCallback = async () => {
+      if (!filmData.id || authLoading) return;
+      if (!user) return router.push("/login");
+      await toggleBookmark(filmData.id, filmData.name);
+    };
 
     const shareCallback = async () => {
         await navigator.clipboard.writeText(`https://ubutube.org/film/${slug}`);
