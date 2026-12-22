@@ -4,7 +4,7 @@ import { User, UserRaw, Comment } from "@/types/objects";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useAuth } from "@/context/AuthContext";
-import { deleteUser, editUser, logout, modifyBookmark } from "@/lib/auth-client";
+import { deleteUser, editUser, logout } from "@/lib/auth-client";
 import { revalidateUserCache } from "@/lib/actions";
 import { formatToMMDDYYYY } from "@/lib/utility";
 import { useRouter } from "next/navigation";
@@ -161,9 +161,6 @@ function BookmarkDisplay({ currentBookmarks, setCurrentBookmarks, userData }: {
             : [...currentBookmarks, bookmarkSlug];
         setBookmarks(newBookmarks);
         setCurrentBookmarks(newBookmarks);
-        setDeleting(true);
-        await modifyBookmark(newBookmarks.join(","));
-        setDeleting(false);
     };
 
     return (
