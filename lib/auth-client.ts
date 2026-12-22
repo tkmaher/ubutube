@@ -1,6 +1,6 @@
 const API = "https://api.ubutube.org";
 
-export type AuthUser = { id: string; username: string; email: string; bookmarks: string; link: string };
+export type AuthUser = { id: string; username: string; email: string; bookmarks: string[]; link: string };
 
 const call = async (path: string, init?: RequestInit) => {
   const res = await fetch(`${API}${path}`, {
