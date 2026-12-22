@@ -177,7 +177,6 @@ export default function FilmViewer({
             ? bookmarks.filter(n => n !== bookmarkSlug)
             : [...bookmarks, bookmarkSlug];
         setBookmarks(newBookmarks);
-        await modifyBookmark(newBookmarks.join(","));
         await revalidateUserCache(user.username);
     }, [bookmarks, bookmarkSlug, setBookmarks, router, user]);
 
