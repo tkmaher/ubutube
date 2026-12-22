@@ -35,5 +35,5 @@ export default async function UserPage({ params }: { params: Promise<{ userSlug:
 }) {
     const { userSlug } = await params;
     const user = await getUserData(userSlug);
-    return <UserViewer slug={userSlug} initialData={user} />;
+    return <UserViewer slug={userSlug} initialData={user} key={userSlug} />;
 }
