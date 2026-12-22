@@ -97,7 +97,6 @@ export default function FilmViewer({
     const router = useRouter();
     const { user, loading: authLoading, bookmarks, toggleBookmark } = useAuth();
 
-    const isBookmarked = bookmarks?.some(b => b.startsWith(`${filmData.id}@`)) ?? false;
     const [isShared, setIsShared] = useState(false);
     const [filmData, setFilmData] = useState<Film>(
         initialData ?? {
@@ -105,6 +104,7 @@ export default function FilmViewer({
             year: "", ubuLink: "", src: "", bySameArtist: [], id: "",
         }
     );
+    const isBookmarked = bookmarks?.some(b => b.startsWith(`${filmData.id}@`)) ?? false;
     const [views, setViews] = useState<number>(0);
     const [loading, setLoading] = useState(!initialData);
     const [error, setError] = useState(false);
