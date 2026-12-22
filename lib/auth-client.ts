@@ -40,9 +40,6 @@ export const resetPassword = (token: string, password: string) =>
 export const deleteAccount = (password: string) =>
   call("/api/auth/account", { method: "DELETE", body: JSON.stringify({ password }) });
 
-export const modifyBookmark = (bookmarks: string) =>
-  call("/api/auth/bookmark", { method: "POST", body: JSON.stringify({ bookmarks }) });
-
 export const postComment = (film_id: string, film_name: string, comment: string) =>
   call("/api/auth/comments", { method: "POST", body: JSON.stringify({ "film_id": film_id, "film_name": film_name, "comment": comment }) });
 
