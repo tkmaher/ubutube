@@ -8,7 +8,6 @@ import ReactLenis from "lenis/react";
 import Tooltip from "./tooltip";
 import { useAuth } from "@/context/AuthContext";
 import Comments from "./comments";
-import { revalidateUserCache } from "@/lib/actions";
 import { motion } from "framer-motion";
 
 const lenisOptions = { lerp: 0.2, syncTouch: true };
