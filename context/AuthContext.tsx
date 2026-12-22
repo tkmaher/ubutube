@@ -27,9 +27,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     getMe().then(u => { 
       setUser(u); 
       setLoading(false); 
-      u && setBookmarks(u.bookmarks ? u.bookmarks.split(',') : []);
     });
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    setBookmarks(null); 
+    if (!user) return;
+    getMe().then(u => {
+      if (!cancelled && u) setBookmarks(u.bookmarks ? u.bookmarks.split(",") : []);
+    });
+    return () => { cancelled = true; };
+  }, [user]);
 
   const logout = async () => { await logoutApi(); setUser(null); };
 
